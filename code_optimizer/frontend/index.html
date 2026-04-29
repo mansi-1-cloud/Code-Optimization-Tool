@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Optimizer</title>
+    <link rel="stylesheet" href="style.css?v=20260429-tinted-bg">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div>
+                <h1>Code Optimizer</h1>
+                <p>Multi-Language Optimization</p>
+            </div>
+            <div class="topbar-meta">
+                <span>Constant Folding</span>
+                <span>Unused Variable Removal</span>
+                <span>Redundant Assignment</span>
+                <span>Unused Variable Removal</span>
+                <span>Algebraic Simplification</span>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <aside class="sidebar">
+                <section class="box">
+                    <h2>Controls</h2>
+
+                    <label for="language-select">Language</label>
+                    <select id="language-select">
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                        <option value="c">C</option>
+                    </select>
+
+                    <label class="checkbox-label" for="auto-detect">
+                        <input type="checkbox" id="auto-detect">
+                        Auto-detect language
+                    </label>
+
+                    <button class="btn btn-primary" id="optimize-btn">Optimize Code</button>
+                    <button class="btn" id="load-sample-btn">Load Next Sample</button>
+                    <button class="btn" id="clear-btn">Clear</button>
+                </section>
+
+                <section class="box">
+                    <h2>Statistics</h2>
+                    <div class="stats">
+                        <div class="stat-item"><span>Total Optimizations</span><strong id="stat-total">0</strong></div>
+                        <div class="stat-item"><span>Original Lines</span><strong id="stat-original">0</strong></div>
+                        <div class="stat-item"><span>Optimized Lines</span><strong id="stat-optimized">0</strong></div>
+                        <div class="stat-item"><span>Lines Saved</span><strong id="stat-saved">0</strong></div>
+                        <div class="stat-item"><span>Reduction</span><strong id="stat-reduction">0%</strong></div>
+                    </div>
+                </section>
+
+                <section class="box">
+                    <h2>Categories</h2>
+                    <div class="optimization-categories" id="optimization-categories"></div>
+                </section>
+            </aside>
+
+            <section class="main-panel">
+                <div class="editor-grid">
+                    <section class="editor-card">
+                        <div class="card-header">
+                            <h2>Original Code</h2>
+                            <span id="original-line-count">Lines: 0</span>
+                        </div>
+                        <textarea
+                            id="original-code"
+                            class="code-editor"
+                            placeholder="Paste your code here..."
+                            spellcheck="false"
+                        ></textarea>
+                    </section>
+
+                    <section class="editor-card">
+                        <div class="card-header">
+                            <h2>Optimized Code</h2>
+                            <span id="optimized-line-count">Lines: 0</span>
+                        </div>
+                        <textarea
+                            id="optimized-code"
+                            class="code-editor output-editor"
+                            placeholder="Optimized code will appear here..."
+                            readonly
+                            spellcheck="false"
+                        ></textarea>
+                        <button class="btn copy-btn" id="copy-btn" style="display: none;">Copy Optimized Code</button>
+                    </section>
+                </div>
+
+            </section>
+        </main>
+
+        <div id="status-message" class="status-message"></div>
+    </div>
+
+    <div id="loading-spinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Optimizing code...</p>
+    </div>
+
+    <script src="script.js?v=20260429-result-only-report"></script>
+</body>
+</html>
